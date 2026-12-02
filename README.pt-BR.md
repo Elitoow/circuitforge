@@ -2,6 +2,10 @@
 
 CircuitForge é uma demonstração experimental de pesquisa do PAVI Lab sobre descrições de circuitos por código e prévias geradas. Esta versão pública é uma galeria estática, não a aplicação histórica completa.
 
+## Demonstração online
+
+https://elitoow.github.io/circuitforge/
+
 ## Escopo
 
 - Resume o histórico A0.1–A0.4 e a comparação B.06/C.06.

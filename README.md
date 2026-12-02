@@ -2,6 +2,10 @@
 
 CircuitForge is an experimental PAVI Lab research showcase about code-driven circuit descriptions and generated previews. This public release is a static gallery, not the complete historical application.
 
+## Online demo
+
+https://elitoow.github.io/circuitforge/
+
 ## Scope
 
 - Summarizes recovered A0.1–A0.4 and the B.06/C.06 schematic-layout comparison.

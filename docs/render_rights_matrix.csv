@@ -1,0 +1,3 @@
+file,material,origin,known_rightsholder,license,evidence,restrictions,decision
+assets/synthetic-led-schematic.png,New synthetic schematic with generic resistor and LED symbols,New C.06 example rendered by private toolchain,tscircuit contributors for symbol package; PAVI Lab for composition,MIT notice applies to schematic-symbols package; no output-specific restriction found,Exact schematic-symbols archive license and upstream commit reviewed; notice included,Preserve attribution; not electrical validation,INCLUDE
+assets/favicon.svg,New simple geometric favicon created for F.06,PAVI Lab F.06 own static asset,PAVI Lab,MIT via authorized project code scope,Authored directly for static candidate and independently licensed,No external marks or borrowed artwork,INCLUDE

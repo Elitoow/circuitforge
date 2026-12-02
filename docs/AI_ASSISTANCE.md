@@ -1,0 +1,1 @@
+The owner reports Codex generated most project code under their direction. The archive does not establish line-by-line authorship. OpenAI Terms allocate Output between user and OpenAI subject to applicable law; they do not clear third-party symbols or designs.

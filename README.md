@@ -1,6 +1,6 @@
 # CircuitForge — Technical Showcase
 
-CircuitForge is an experimental PAVI Lab research showcase about code-driven circuit descriptions and generated previews. This public release is a static gallery, not the complete historical application.
+CircuitForge is an experimental electronics research showcase about code-driven circuit descriptions and generated previews. This public release is a static gallery, not the complete historical application.
 
 ## Online demo
 

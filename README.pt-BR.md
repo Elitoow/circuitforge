@@ -1,6 +1,6 @@
 # CircuitForge — Technical Showcase
 
-CircuitForge é uma demonstração experimental de pesquisa do PAVI Lab sobre descrições de circuitos por código e prévias geradas. Esta versão pública é uma galeria estática, não a aplicação histórica completa.
+CircuitForge é uma demonstração experimental sobre descrições de circuitos por código e prévias geradas. Esta versão pública é uma galeria estática, não a aplicação histórica completa.
 
 ## Demonstração online
 

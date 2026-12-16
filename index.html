@@ -1,10 +1,439 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CircuitForge experimental code-driven circuit research showcase."><title>CircuitForge — Experimental electronics study</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles/site.css"><script src="scripts/site.js" defer></script></head>
-<body><header><a class="brand" href="#top"><b>CF</b><span>CircuitForge<small>Code-driven electronics · Technical Showcase</small></span></a><nav><a href="#history">History</a><a href="#method">Method</a><a href="#example">Example</a><a href="#evidence">Evidence</a></nav></header>
-<main id="top"><section class="hero"><div><p class="eyebrow">EXPERIMENTAL RESEARCH · v0.1.0</p><h1>Electronics described in code.</h1><p class="lede">A limited showcase of recovered code-driven circuit experiments, with one new schematic example.</p><a class="button" href="#example">View synthetic example ↓</a></div><aside class="safety"><b>Experimental research showcase.</b><p>Not electrically validated. Not intended for PCB manufacturing or installation in a vehicle.</p></aside></section>
-<section id="method"><p class="eyebrow">WHAT THIS RELEASE SHOWS</p><h2>A research record, not an EDA product</h2><div class="grid"><p>CircuitForge began as experiments in describing circuits with TSX and generating schematic and PCB previews. This public build is a static gallery. It excludes historical generator, toolchain, editor, router, and fabrication outputs.</p><div class="facts"><b>4 <small>historical revisions summarized</small></b><b>1 <small>new schematic render included</small></b><b>0 <small>hardware validations</small></b></div></div></section>
-<section id="history"><p class="eyebrow">RECOVERED HISTORY</p><h2>A0.1 → A0.4</h2><p>Four recovered revisions of “PAVI ECU LAB DEMO.” A0.4 was selected by relative completeness and recorded preview results, not version number alone. Historical circuit source, pin mappings and renderings are not redistributed.</p><div class="timeline"><article><b>A0.1</b><h3>Initial concept</h3><p>64 preview errors in recorded build.</p></article><article><b>A0.2</b><h3>DRC rescue</h3><p>4 preview errors.</p></article><article><b>A0.3</b><h3>Placement / routing rescue</h3><p>1 preview error.</p></article><article class="selected"><b>A0.4</b><h3>LED polarity revision</h3><p>1 preview error; relative-completeness baseline.</p></article></div><p class="fine">Counts are transcribed from B.06 historical records; this page does not reproduce those builds.</p></section>
-<section id="evidence" class="grid"><div><p class="eyebrow">B.06 → C.06</p><h2>Layout changed. Circuit declarations stayed.</h2><p>C.06 added schematic coordinates to 53 named components. Removing these schX/schY pairs yields a whitespace-insensitive token stream matching B.06. The 113 trace declarations and PCB coordinates are preserved. The old JSON comparison reported false differences due to an inadequate parser.</p></div><aside class="card"><b>RECORDED CHECKS</b><ul><li>Source, netlist and shorts passed historically.</li><li>J2_SD orientation remains inferred.</li><li>Full routing failed; disconnected ports and missing traces remain.</li><li>No independent electrical validation.</li></ul></aside></section>
-<section id="example"><p class="eyebrow">NEW · SYNTHETIC · NOT HISTORICAL</p><h2>A tiny code-to-schematic example</h2><p>A generic two-pin input, 1 kΩ resistor and indicator LED. This is the only circuit rendering in this public release.</p><div class="grid example"><figure><button class="zoom" data-image="assets/synthetic-led-schematic.png" aria-label="Enlarge schematic"><img src="assets/synthetic-led-schematic.png" alt="Generated generic schematic with header, resistor and red LED"></button><figcaption>Generated schematic preview · tscircuit 0.0.3305</figcaption></figure><div><h3>Represented</h3><ul><li>J1_IN: generic two-pin header</li><li>R1_LIMIT: 1 kΩ resistor</li><li>D1_INDICATOR: red LED</li><li>Three declared connections</li></ul><h3>Not established</h3><p>No electrical simulation, datasheet review, thermal analysis, independent ERC, fabrication or hardware test. A generated drawing is not proof of correctness.</p><details><summary>Example source characteristics</summary><p>New C.06 TSX: generic header, resistor, LED and three connections. The generator and dependencies are not distributed.</p></details></div></div></section>
-<section class="grid"><div><p class="eyebrow">SCOPE</p><h2>Useful evidence, deliberately bounded</h2></div><div><p>A0.4 full autoroute did not complete. J2_SD orientation remains inferred. The synthetic example recorded three generated PCB paths, but this does not establish manufacturability.</p><p>No Gerbers, BOM, fabrication files, historical source or dependency bundle are included. The static site has no backend and loads no remote services.</p><p class="ai"><b>AI-assisted development:</b> the owner reports Codex generated most project code under their direction. The archive does not establish line-by-line authorship. OpenAI terms allocate output between user and OpenAI subject to law; they do not clear third-party content or guarantee uniqueness.</p></div></section></main>
-<footer>CircuitForge · Elito Pavi <span>Static showcase · no live circuit generation</span></footer><dialog id="preview"><button class="close" aria-label="Close">×</button><img alt="Expanded schematic"></dialog></body></html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#0b0e0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>CircuitForge — Code-Driven Circuit &amp; Schematic Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e0c;
+      --surface: #121714;
+      --surface-raised: #181f1b;
+      --border: #243028;
+      --border-strong: #34453a;
+      --ink: #ecf2ee;
+      --ink-muted: #98a89e;
+      --gold: #d4a853;
+      --gold-ink: #0b0e0c;
+      --trace: #4ade80;
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --max-w: 1180px;
+      --gutter: clamp(20px, 4vw, 48px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); color-scheme: dark; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--gold); color: var(--gold-ink); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .container { width: min(var(--max-w), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      width: min(var(--max-w), calc(100% - 2 * var(--gutter)));
+      margin-inline: auto;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand-pad {
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .nav a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(48px, 7vw, 84px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(28px, 5vw, 56px);
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.3rem, 4.5vw, 3.7rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      max-width: 56ch;
+    }
+
+    .safety-box {
+      padding: 12px 14px;
+      border-radius: 5px;
+      border: 1px solid var(--warn);
+      background: var(--warn-bg);
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* Interactive Board Inspector */
+    .inspector {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .inspector-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface-raised);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .inspector-bar span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .tabs { display: flex; gap: 6px; }
+
+    .tab {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--bg);
+      color: var(--gold);
+      border-color: var(--border-strong);
+    }
+
+    .inspector-body { padding: 18px; }
+
+    .schematic-frame {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .schematic-frame img { display: block; width: 100%; height: auto; }
+
+    .code-block {
+      margin: 0;
+      padding: 16px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--trace);
+      overflow-x: auto;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(48px, 6vw, 80px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+
+    .section-lead {
+      color: var(--ink-muted);
+      max-width: 66ch;
+      margin: 0 0 28px;
+    }
+
+    .ledger {
+      display: grid;
+      gap: 12px;
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr) auto;
+      gap: 20px;
+      align-items: center;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .ledger-row strong { font-family: var(--font-display); font-size: 17px; }
+    .ledger-row p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+    .ledger-row code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+      background: var(--bg);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .site-footer {
+      padding-block: 28px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid, .ledger-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-pad">CF</span>
+        <span>CircuitForge</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#revisions" data-i18n="nav_rev">Revisions</a>
+        <a href="#scope" data-i18n="nav_scope">Scope &amp; Limits</a>
+        <a href="https://github.com/Elitoow/circuitforge" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button class="btn" id="lang-btn" type="button">PT-BR</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1 data-i18n="hero_title">Electronics described in code.</h1>
+          <p data-i18n="hero_desc">A static research archive documenting code-driven circuit and schematic experiments, preserved alongside one synthetic LED schematic render.</p>
+          <div class="safety-box" data-i18n="safety">
+            Not electrically validated. Not an EDA editor, autorouter, or hardware-ready PCB design.
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#revisions" data-i18n="cta_rev">Inspect revisions</a>
+            <a class="btn" href="https://elitoow.github.io/beyond-systems-portfolio/">Beyond Systems Portfolio</a>
+          </div>
+        </div>
+
+        <aside class="inspector" aria-label="Circuit artifact inspector">
+          <div class="inspector-bar">
+            <span>artifact-viewer</span>
+            <div class="tabs" role="tablist">
+              <button class="tab" role="tab" aria-selected="true" data-tab="schematic">Schematic PNG</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="tsx">TSX Concept</button>
+            </div>
+          </div>
+          <div class="inspector-body" id="inspector-body"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="revisions">
+      <h2 data-i18n="rev_title">Recovered research record</h2>
+      <p class="section-lead" data-i18n="rev_desc">This public release preserves the historical research summary without bundling private generator toolchains or unverified hardware outputs.</p>
+
+      <div class="ledger">
+        <div class="ledger-row">
+          <strong>Synthetic LED Render</strong>
+          <p>Static schematic example included in <code>assets/synthetic-led-schematic.png</code> for visual inspection.</p>
+          <code>INCLUDED</code>
+        </div>
+        <div class="ledger-row">
+          <strong>TSX Circuit Description</strong>
+          <p>Declarative component-and-netlist syntax explored across four historical iterations.</p>
+          <code>ARCHIVED</code>
+        </div>
+        <div class="ledger-row">
+          <strong>Electrical / DRC / ERC</strong>
+          <p>No electrical rule check, thermal analysis, or physical bench validation is claimed.</p>
+          <code>NOT VALIDATED</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scope">
+      <h2 data-i18n="scope_title">Scope &amp; boundaries</h2>
+      <p class="section-lead" data-i18n="scope_desc">CircuitForge is published strictly as a transparent research record. Historical generator scripts, routers, and fabrication outputs are intentionally excluded.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>CircuitForge · Elito Pavi (Beyond Systems)</span>
+      <span>Static research archive · v0.1.0</span>
+    </div>
+  </footer>
+
+  <script>
+    const body = document.getElementById('inspector-body');
+    function showTab(name) {
+      if (name === 'schematic') {
+        body.innerHTML = '<div class="schematic-frame"><img src="assets/synthetic-led-schematic.png" alt="Synthetic LED schematic render"></div>';
+      } else {
+        body.innerHTML = '<pre class="code-block">&lt;board width="40mm" height="25mm"&gt;\n  &lt;resistor name="R1" resistance="330ohm" /&gt;\n  &lt;led name="D1" color="amber" /&gt;\n  &lt;trace from=".R1 &gt; .pin2" to=".D1 &gt; .anode" /&gt;\n&lt;/board&gt;</pre>';
+      }
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', 'false'));
+        btn.setAttribute('aria-selected', 'true');
+        showTab(btn.dataset.tab);
+      });
+    });
+
+    const I18N = {
+      en: {
+        nav_rev: 'Revisions',
+        nav_scope: 'Scope & Limits',
+        hero_title: 'Electronics described in code.',
+        hero_desc: 'A static research archive documenting code-driven circuit and schematic experiments, preserved alongside one synthetic LED schematic render.',
+        safety: 'Not electrically validated. Not an EDA editor, autorouter, or hardware-ready PCB design.',
+        cta_rev: 'Inspect revisions',
+        rev_title: 'Recovered research record',
+        rev_desc: 'This public release preserves the historical research summary without bundling private generator toolchains or unverified hardware outputs.',
+        scope_title: 'Scope & boundaries',
+        scope_desc: 'CircuitForge is published strictly as a transparent research record. Historical generator scripts, routers, and fabrication outputs are intentionally excluded.'
+      },
+      pt: {
+        nav_rev: 'Revisões',
+        nav_scope: 'Escopo e Limites',
+        hero_title: 'Eletrônica descrita em código.',
+        hero_desc: 'Arquivo estático de pesquisa documentando experimentos de circuitos e esquemáticos em código, preservado com um render sintético de LED.',
+        safety: 'Sem validação elétrica. Não é um editor EDA, autorouter ou projeto de PCB pronto para fabricação.',
+        cta_rev: 'Inspecionar revisões',
+        rev_title: 'Registro histórico recuperado',
+        rev_desc: 'Esta publicação preserva o resumo histórico de pesquisa sem incluir toolchains privados ou saídas de hardware não verificadas.',
+        scope_title: 'Escopo e limites',
+        scope_desc: 'O CircuitForge é publicado estritamente como registro transparente de pesquisa. Scripts geradores, roteadores e arquivos de fabricação foram excluídos.'
+      }
+    };
+
+    let lang = 'en';
+    document.getElementById('lang-btn').addEventListener('click', () => {
+      lang = lang === 'en' ? 'pt' : 'en';
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n];
+      });
+      document.getElementById('lang-btn').textContent = lang === 'en' ? 'PT-BR' : 'EN';
+    });
+
+    showTab('schematic');
+  </script>
+</body>
+</html>
